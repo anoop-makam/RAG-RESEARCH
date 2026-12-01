@@ -1,0 +1,36 @@
+{
+  "version": "cs388-selective-revision-v1",
+  "scope": "Ten existing development answers paired with themselves; no original regeneration or evaluation questions",
+  "verification_condition": "original model judgments plus explicitly versioned validation recovery; never human labels",
+  "model_settings_source": "cs388/data/configuration_frozen_v1.json",
+  "max_output_tokens": 1536,
+  "model_settings": {
+    "provider": "openai",
+    "model": "gpt-4.1-mini-2025-04-14",
+    "base_url": "https://api.openai.com/v1",
+    "temperature": 0.0,
+    "max_output_tokens": 1536,
+    "seed": 42,
+    "max_tokens_field": "max_completion_tokens"
+  },
+  "max_decision_requests_per_answer": 1,
+  "prompt_version": "cs388-selective-revision-v1",
+  "policy": {
+    "supported": "retain",
+    "insufficient_evidence": "qualify",
+    "contradicted_with_explicit_replacement": "correct_using_exact_retrieved_quote",
+    "contradicted_without_explicit_replacement": "remove",
+    "uncertain": "retain_and_flag",
+    "invalid_or_unresolved": "retain_and_flag",
+    "independent_review_flags": "do_not_relabel_or_use_human_annotations; retain supported claims pending separate review",
+    "actionable_protected_overlap": "block_edit_group_and_retain_original_text",
+    "overlapping_actionable_claims": "one_transactional_union_span",
+    "mixed_insufficient_and_contradicted_group": "qualify",
+    "qualification_prefix": "The retrieved evidence does not establish: ",
+    "empty_answer_fallback": "Insufficient evidence.",
+    "new_factual_claims": "all correction quotations are candidates requiring later independent verification",
+    "outside_edit_spans": "preserve_exactly_no_cleanup_or_rewriting"
+  },
+  "api_policy": "dry-run default; explicit --execute-api required; no iterative repair calls",
+  "output_root": "cs388/results/revision/cs388-selective-revision-v1"
+}
