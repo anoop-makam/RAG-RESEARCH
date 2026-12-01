@@ -1,0 +1,10 @@
+{
+  "atomic_claim_extraction": {
+    "system_sha256": "7cdc25f4145898b62c535ad5b9814b95c7c00e890b149d20facc9e338ed21b8a",
+    "version": "cs388-atomic-claims-v1"
+  },
+  "initial_answer": {
+    "system_sha256": "2183c4739b16cde41d1b5344f0135bf1705e294416d3ee063f04af0ed2e7edca",
+    "version": "cs388-factual-answer-v1"
+  }
+}

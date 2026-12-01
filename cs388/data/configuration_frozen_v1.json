@@ -1,0 +1,111 @@
+{
+  "artifacts": {
+    "annotations_dir": "cs388/data/annotations",
+    "cache_dir": "cs388/results/cache",
+    "data_dir": "cs388/data",
+    "development_inputs": "cs388/data/development_inputs_v1.jsonl",
+    "dry_run_root": "cs388/results/dry_run",
+    "embedding_cache": "cs388/results/cache/embeddings",
+    "evaluation_inputs": "cs388/data/evaluation_inputs_v1.jsonl",
+    "evaluation_only_references": "cs388/data/evaluation_only/references_v1.jsonl",
+    "evaluation_references": "cs388/data/evaluation_references.jsonl",
+    "experiment_manifest": "cs388/results/experiment_manifest.json",
+    "frozen_configuration": "cs388/data/configuration_frozen_v1.json",
+    "frozen_protocol": "cs388/data/protocol_v1.json",
+    "frozen_selection": "cs388/data/selection_frozen_v1.json",
+    "generation_cache": "cs388/results/cache/generation",
+    "model_inputs": "cs388/data/model_inputs.jsonl",
+    "pilot_root": "cs388/results/pilot",
+    "prompt_manifest": "cs388/data/prompt_manifest_v1.json",
+    "results_dir": "cs388/results",
+    "selection_manifest": "cs388/data/selection_proposed.json",
+    "stage_records": "cs388/results/stage_records.jsonl",
+    "test_tmp": "cs388/results/test_tmp"
+  },
+  "config_version": "cs388-generation-extraction-v1",
+  "dataset": {
+    "adapter": "processed_natural_questions",
+    "corpus_path": "data/processed/corpus.jsonl",
+    "corpus_sha256": "72e22ae4e26251e90dd618dd89ee12fe5a47040ae278cc053ed4ab5dd48b415e",
+    "cs391_test_reuse_allowed": false,
+    "identifier": "LLukas22/nq-simplified",
+    "metadata_path": "data/processed/metadata.json",
+    "question_files": {
+      "train": "data/processed/train.jsonl",
+      "val": "data/processed/val.jsonl"
+    },
+    "revision": "d0b4aa2c6b142fda852d4f4f371c1134560b69fa",
+    "source_read_only": true
+  },
+  "embedding_model": {
+    "identifier": "sentence-transformers/all-MiniLM-L6-v2",
+    "local_files_only": true,
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "source_snapshot": "data/raw/models/models--sentence-transformers--all-MiniLM-L6-v2/snapshots/1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+  },
+  "evaluation": {
+    "human_review": {
+      "annotation_schema_version": null,
+      "enabled": true,
+      "no_gold_claim_labels_created": true,
+      "second_reviewer_subset": "to_be_finalized",
+      "uncertain_label_allowed": true
+    },
+    "independent_human_judgments_required": true,
+    "paired_resampling_unit": "question",
+    "reference_answers_allowed_in_model_inputs": false,
+    "separate_evidence_support_and_factual_correctness": true
+  },
+  "extraction": {
+    "invalid_batch_policy": "reject_and_record_no_automatic_repair",
+    "max_output_tokens": 2048,
+    "structured_schema_version": "cs388-claims-json-v1"
+  },
+  "generation": {
+    "backoff_seconds": 1.0,
+    "base_url": "https://api.openai.com/v1",
+    "execution_policy": "explicit_execute_api_flag_required",
+    "input_usd_per_million": null,
+    "max_attempts": 3,
+    "max_backoff_seconds": 8.0,
+    "max_output_tokens": 256,
+    "max_tokens_field": "max_completion_tokens",
+    "model": "gpt-4.1-mini-2025-04-14",
+    "output_usd_per_million": null,
+    "provider": "openai",
+    "requests_per_minute": 8.0,
+    "seed": 42,
+    "temperature": 0.0,
+    "timeout_seconds": 60.0
+  },
+  "project_id": "cs388-evidence-verification",
+  "prompt_versions": {
+    "atomic_claim_extraction": "cs388-atomic-claims-v1",
+    "evidence_verification": null,
+    "initial_answer": "cs388-factual-answer-v1",
+    "selective_revision": null
+  },
+  "random_seed": 42,
+  "research_question": "Does evidence-based verification and selective revision improve factual accuracy while preserving correct claims?",
+  "retrieval": {
+    "method": "semantic",
+    "reranker_enabled": false,
+    "score_interpretation": "cosine similarity for ranking only; never factual support or contradiction",
+    "top_k": 3
+  },
+  "schema_version": 1,
+  "selection": {
+    "development_source_split": "val",
+    "evaluation_source_split": "train",
+    "evaluation_target": 50,
+    "evaluation_target_range": [
+      40,
+      60
+    ],
+    "holdout_note": "Exactly the seed-42 Step 1 proposal: 10 development val questions and 50 evaluation train questions. Historically exposed through CS391, not pristine. Retain all ten development cases; no outcome-based filtering. Evaluation generation is disabled in Step 2.",
+    "pilot_size": 10,
+    "pristine_holdout": false,
+    "status": "frozen_by_step2_manifest"
+  },
+  "settings_status": "initial_protocol_not_outcome_validated"
+}

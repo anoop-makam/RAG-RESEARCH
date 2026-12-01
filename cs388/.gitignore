@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+results/*
+!results/.gitkeep
+data/*.jsonl
+data/annotations/
+data/selection*.json
+!data/selection_frozen_v1.json
+data/evaluation_only/
