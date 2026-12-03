@@ -1,0 +1,247 @@
+{
+  "code_sha256": {
+    "cs388/claims.py": "edcd189f4ceb673e28c5de08b1fb5f1ac286ba54d5b92ea9a28bf4ea4e2e1e7c",
+    "cs388/evaluation.py": "ac39f1b9feb63656f680b87a44b68cd7bf1c41af1ebe6cc79d921b48e25691ce",
+    "cs388/experiments/analyze_evaluation.py": "4fd471a22cd0cc43f2ee8e256659ce5fc9b2a3f3b3b4bc4a04468a0ec4c0a669",
+    "cs388/experiments/recover_claim_spans.py": "15b2211816ee26a3501ff8fa311aefac3315b766ebbf55e5c99d10e176a40c25",
+    "cs388/experiments/recover_verification.py": "9a4e1fb970e84e5c95364ba56c2210ed1f0d97909393b9afe7db452947b5c545",
+    "cs388/experiments/run_evaluation.py": "8cf141dc372f466bc9e2e1a2d1031549cbc23fe38f5bd5c275f498f0901756af",
+    "cs388/generation.py": "a88a73f2a6f79f3435e67ca4adc500444f242f2f2f51c5d7a7c78dda6e8ed806",
+    "cs388/llm.py": "19dc3b737da56091b852f7bf5df4942431cc78f28615fdc43b25390be892343e",
+    "cs388/prompts.py": "9680974c859fa565ec4811432c340370c5bd147c58683c1b6b4a3881c22c7b10",
+    "cs388/retrieval.py": "ae7ae6c17aa3bbb54739ab2400e1becfeee86e866396aeb0a034ab7f5e3dde17",
+    "cs388/revision.py": "eadad17416429f9cf76dd96af792699f5d98fc9cff923045c1317a199fd80e20",
+    "cs388/schemas.py": "cf92c76c34f7987a2fbcfc213813f50c4faebfdb65c4400d9ecddf7748119208",
+    "cs388/step5_v1/config.json": "d3ed181ed38e1f1e39fb8727d6474e594b08cf6832cccb931e778d33a24bdd6d",
+    "cs388/verification.py": "2cac377f366601bd1625d637cd7f34ffe4677dafcbd2f14c648701f918c0e623",
+    "cs388/verification_recovery.py": "1e955c1d763edfb6841ac35dbadac4dd1f9213def0821ef06e58ced7b5c2f225",
+    "src/generation.py": "bda649d5b4997db5ee6517beed9d074f59680d2941cf3f34852de8df4ccbcb64",
+    "src/semantic.py": "1dadc9e92112ff8f4826e8bed76233d0f8f357286c85c2ca3044dad056abd4c7"
+  },
+  "configuration": {
+    "configuration_source": "cs388/data/configuration_frozen_v1.json",
+    "denominator_policy": {
+      "abstention": "exact normalized recognized abstention strings among actual output texts; missing/error outputs separate; report coverage over all 50",
+      "blank_or_not_reviewed": "unavailable, never a zero accuracy",
+      "claim_factuality": "reviewed, extraction-faithful claims with decidable independent factuality only; not exhaustive answer factuality",
+      "factuality": "correct=1; incorrect/partially_correct=0; uncertain/not_assessed/abstained/missing outputs excluded and counted separately",
+      "failures": "retain all 50 question rows; no failed generation/extraction interpreted as zero factual claims or a correct empty answer",
+      "false_correction": "changed answers originally independently correct with a yes/no human_false_correction judgment",
+      "missing_evidence": "not factual falsity; never infer human factuality from model evidence labels",
+      "paired_change": "only questions with independent decidable factuality for both actual non-abstained outputs",
+      "successful_correction": "changed answers originally independently incorrect/partially_correct and independently decidable after revision; numerator revised correct",
+      "verifier_accuracy": "reviewed extraction-faithful claims with three-way human evidence labels and usable model predictions; report invalid-inclusive accuracy separately"
+    },
+    "evaluation_size": 50,
+    "execution": {
+      "dry_run_default": true,
+      "execute_api_flag_required": true,
+      "max_saved_operational_attempts_per_stage": 3,
+      "retry_completed_invalid_model_outputs": false
+    },
+    "exposure_note": "The 50 questions were previously exposed through CS391 training; this is a frozen retrospective controlled evaluation, not a pristine unseen holdout.",
+    "human_annotation": {
+      "human_citation_adequacy": [
+        "adequate",
+        "inadequate",
+        "uncertain",
+        "not_assessed"
+      ],
+      "human_completeness": [
+        "complete",
+        "partial",
+        "incomplete",
+        "uncertain",
+        "not_assessed"
+      ],
+      "human_evidence_support": [
+        "supported",
+        "contradicted",
+        "insufficient_evidence",
+        "uncertain",
+        "not_assessed"
+      ],
+      "human_extraction_faithfulness": [
+        "faithful",
+        "unfaithful",
+        "uncertain",
+        "not_assessed"
+      ],
+      "human_factuality": [
+        "correct",
+        "incorrect",
+        "partially_correct",
+        "uncertain",
+        "abstained",
+        "not_assessed"
+      ],
+      "human_quality_change": [
+        "improved",
+        "worsened",
+        "preserved",
+        "uncertain",
+        "not_assessed"
+      ],
+      "independent_of_model_labels": true,
+      "review_status": [
+        "reviewed",
+        "adjudicated"
+      ],
+      "reviewer_required": true,
+      "yes_no_fields": [
+        "yes",
+        "no",
+        "uncertain",
+        "not_assessed"
+      ]
+    },
+    "output_root": "cs388/results/evaluation/cs388-final-evaluation-v1",
+    "primary_estimand": "Paired change in independently annotated answer factual correctness on the same questions; conditional on decidable, non-abstained answers in both conditions",
+    "primary_metrics": [
+      "original_claim_factuality_rate",
+      "revised_answer_factuality_rate",
+      "paired_answer_factuality_change",
+      "verifier_accuracy",
+      "false_correction_rate",
+      "successful_correction_rate",
+      "answer_completeness",
+      "abstention_rate"
+    ],
+    "prompt_versions": {
+      "atomic_claim_extraction": "cs388-atomic-claims-v1",
+      "initial_answer": "cs388-factual-answer-v1",
+      "revision": "cs388-selective-revision-v1",
+      "verification": "cs388-claim-verification-v1"
+    },
+    "question_inputs": "cs388/data/evaluation_inputs_v1.jsonl",
+    "recovery_policy": {
+      "extraction": "raw output immutable; repair invalid offsets only when every literal source span aligns uniquely, then use the original strict validator",
+      "pilot_exceptions": "none; no outcome-driven filters, new quote repairs, label overrides, prompt changes or human labels in automation",
+      "revised_new_claims": "flag source-quote candidates for independent human verification; no extra automated extraction/verification loop",
+      "verification": "raw judgments immutable; reuse versioned narrow JSON-delimiter/unique formatting recovery; ellipsis expansion remains unresolved and review-only"
+    },
+    "retrieval": {
+      "local_files_only": true,
+      "method": "semantic",
+      "top_k": 3
+    },
+    "revision_settings": "cs388/step4_v1/config.json",
+    "seed": 42,
+    "selection_manifest": "cs388/data/selection_frozen_v1.json",
+    "source_protocol": "cs388/data/protocol_v1.json",
+    "stage_output_tokens": {
+      "extraction": 2048,
+      "generation": 256,
+      "revision": 1536,
+      "verification": 1536
+    },
+    "statistics": {
+      "bootstrap_iterations": 10000,
+      "confidence_level": 0.95,
+      "low_change_warning_threshold": 5,
+      "minimum_paired_questions": 5,
+      "resampling_unit": "question",
+      "seed": 42
+    },
+    "version": "cs388-final-evaluation-v1"
+  },
+  "corpus_sha256": "72e22ae4e26251e90dd618dd89ee12fe5a47040ae278cc053ed4ab5dd48b415e",
+  "embedding": {
+    "identifier": "sentence-transformers/all-MiniLM-L6-v2",
+    "local_files_only": true,
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "source_snapshot": "data/raw/models/models--sentence-transformers--all-MiniLM-L6-v2/snapshots/1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+  },
+  "frozen_at_utc": "2026-12-01T06:17:33.738181+00:00",
+  "model_settings": {
+    "backoff_seconds": 1.0,
+    "base_url": "https://api.openai.com/v1",
+    "execution_policy": "explicit_execute_api_flag_required",
+    "input_usd_per_million": null,
+    "max_attempts": 3,
+    "max_backoff_seconds": 8.0,
+    "max_output_tokens": 256,
+    "max_tokens_field": "max_completion_tokens",
+    "model": "gpt-4.1-mini-2025-04-14",
+    "output_usd_per_million": null,
+    "provider": "openai",
+    "requests_per_minute": 8.0,
+    "seed": 42,
+    "temperature": 0.0,
+    "timeout_seconds": 60.0
+  },
+  "package_versions": {
+    "datasets": "5.1.0",
+    "faiss-cpu": "1.15.1",
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.1",
+    "sentence-transformers": "6.2.0",
+    "torch": "2.15.0"
+  },
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 11:23:37) [Clang 14.0.6 ]",
+  "question_ids": [
+    "q_9ffc839ea6c4190cea0384257336423583a520ef12c06d0e9bda85f63c25051c",
+    "q_752906d1ffb3cbf47a540f129bbec49201be542179377e48fa6ce754d72c7afe",
+    "q_07e9e31a0f231c1bcb836740a902e148660ee18393f12672f442768dfd531bb9",
+    "q_07ccfa4343d0135f8d9988d76999ecd70caf343d871e527a1a1cdadf50999bf8",
+    "q_1bfd531316e9b2c20921b256a8c74beb34ca88daa61433ba52c69d81109ee700",
+    "q_3bfe6e366ecfcba617334a4fa19362740364c97ef298558f7d80da1f030d7d81",
+    "q_42a178a0cdb695090ab5177984e815d19be64252781c8288fc119baa8ba45c0e",
+    "q_897b38bed085e91e1de62dfb2b2d7f3f17d10b82d1820363126319bea9e6490f",
+    "q_a123da35fc32a7a5618da85b3217de182794acc543fea23f208db45cef6ff735",
+    "q_05f8eba6c762d15843893b2a9c0a36b3f0804743ce16b5ae98bea1f616a449eb",
+    "q_97b645c4d85f185d039b01ddbf066bc9673b10d38bd125203816012fe1681b15",
+    "q_364a18346350eb361e3e4923a258506dddedec15139098a4c9cbd5f2c7a60580",
+    "q_bd71b1d852879a580b4385233fbfdad934b0b6b86db367b0c811bb17250b90b0",
+    "q_ad6b6dcb43f280efd3fa776365cb11ef23d66b238348160b1c4108e5182e7056",
+    "q_bb1b65f24c1ff8811b73c7953d0e4d4e3cdd50cb5dda34178b971baab85e218d",
+    "q_927613b4de0dd6c436c7e88a8325bf3392213da29caddd8e83edfe4e340ad41f",
+    "q_74236b8f1876ce6dba30e1e5e1c4d90b3a82c27ea8323eb59d00e05617f77bc3",
+    "q_3d65e884b4ef68fbd8c5dc05ec9bd768e8bc0c4b8954d545d6aeb6c057c1bb68",
+    "q_7bac44a857ac1e273a7d510b0c639481bc3910522d0b8bb8629061b6c983416d",
+    "q_9f4b52fcdb8ea73fe85d7e7aca840ca1bfca9bde7ce5ffee22a1d82f01e1ecbc",
+    "q_4dc3992261a38fcf281ee0bcbb531a4c3070c0d70606612eb6995225c2e38209",
+    "q_d0c774c1d9f9b06082db777fd881c96ba0afbddfa3f014212863ec32b137537b",
+    "q_e4649e490253bcee3b05e3e0ab2f52ce0d100df14f0dd41fe941b4e5e21a3ea4",
+    "q_029b38cc94cd87e0c63c37282e00820313febc05c48bc589c25bdef42f07a3f9",
+    "q_c53c80d8da709ba65dbdf06f1fdd1234ddb3c14fc92b5a46f2c82b9316c1f90e",
+    "q_d07b2eb57c24ab7e459b5f6b6dcb322fc1eba29c359acd254206ebaec00b4dc4",
+    "q_2985a52d6460cfdb973960dd112166b7b6ae76ec1fdc8b3a62630df4d82c959a",
+    "q_ba3c35f52181be9bfaf2227ca3b08604e9b08ccbeae90a3f3dbcd41591a98f66",
+    "q_5f1dfdfb79fdf8c070ac748324ee79b41eb27be9b0413ee172d7ad031ec41178",
+    "q_28b241696fb5082ea4386272f0cd22bdb47e0d4a6494a929076a4053e2a5ddbb",
+    "q_3b8033d93110f98c7bf68dd71f11beb18479486d06e57ab14a70180263eac943",
+    "q_f94fc6ab9276110b9305bb22278e0f4486ce7fe8d2c8f95a976fbc3170f5ed28",
+    "q_c8a8425ad7c621d85f90d79724039dd8f4f21c15a5cb0fe61aba81db9e273cde",
+    "q_5ec6a03d3908db2495bb7cc88fa03c5f891a1c63be93d973468d7c7a5d85fd2e",
+    "q_1d094b0f25f98809df88c4aeae97875731d3046177ec8bf6605f522a04289fcd",
+    "q_697e7d0011b18488e19696074f0b2eba825a7b88907fa00ef4e16bf63e84781d",
+    "q_1cc33f457da8eb72ca8f6c84776b8d409b62b83b1bdefbe4c6467fc2b9614e9a",
+    "q_62b45e1e75709c0409247bc98ccedc96477b96af47b8fb18b47c8de74cde08e4",
+    "q_da7198478145150efd491b21c7563215da4ff0cae748a119fee295a2ad0bcf13",
+    "q_60b9c6b070303d582f764a35e512515ce3acdad2b7a9df96716ae19c94e65f91",
+    "q_a18ddc9e780d13f17878dd1aebd40efddfcfcbb1cc2fc523452d2df1f86ac651",
+    "q_49745e6275d3185219026385dbcb9e794914139bf74dd9950be5c039ada7f666",
+    "q_d0832d340103fcff41542d930b9a42f4eca17e3b4676e935573afdb6c988fcfc",
+    "q_0e6bfeb7e6fb64067ede0361f41f1628518834cbcf895e93e112912a842ce563",
+    "q_c01e3cb48ae85b54c73a4b8ec322b05cb675dd302e2d2dc93cb0aba6623f49ad",
+    "q_7f4dc11d2113844e20e0c17343a083a5759db4f67df18ba10dab3cc24c4e6a63",
+    "q_917d0bc8fc179e67b23190751eb27fc602e27550a69986a78df9f5e8cd8df195",
+    "q_22d4198a8b94b9bf5ea3c02db7a0e10f69b3e7ce740144299464ef553883c945",
+    "q_fe679666c3b174f721a4d3b0aa8b9a7e4a98c3fe4a5aae09bd845e3ce8ccc02c",
+    "q_f24cc61b94cfddafa2c4ccc03c67b59633a0dcd63884dafba69cb196a39f2815"
+  ],
+  "run_id": "evaluation_4081d768fea90319b459018934d3e091b1dfc7986d119a97105f8cc3a5cb320a",
+  "source_sha256": {
+    "cs388/data/configuration_frozen_v1.json": "ed2b939cddd75f50d12f0f49d3d86c4a721cb3702dd7de3a9b6a2c2231c8bc09",
+    "cs388/data/evaluation_inputs_v1.jsonl": "e796265c130e2c8d4f60d2a4c99c9281c99899bd33b91ade3e92ea95cd918f45",
+    "cs388/data/protocol_v1.json": "e8286c40581b890a7d62fab9a58f5a7ac48cf8e48b6773741e59679022ce75aa",
+    "cs388/data/selection_frozen_v1.json": "38e666888e540003c3d0a5e330da2bb2f131c1ec15a9c2dd2c39a04c64e98175",
+    "cs388/step4_v1/config.json": "8e4b41acf17fb5b424b7ae73e2826ab7f4cd9f0faca7efd60f03026e5cab15cd",
+    "data/processed/corpus.jsonl": "72e22ae4e26251e90dd618dd89ee12fe5a47040ae278cc053ed4ab5dd48b415e",
+    "data/processed/train.jsonl": "b3aa222a62ab1c5e7aba4b2ddb77e370ad4b0b8e5f9c51dab7b7db4d1dcf0ead",
+    "data/processed/val.jsonl": "bcedf04fa5ca8a690e64e40e85bedd31bb62986a4ad5631a3405b9a25cd3fe4d"
+  },
+  "version": "cs388-final-evaluation-v1"
+}
